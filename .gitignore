@@ -39,3 +39,21 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma
+
+# Temporary and sensitive files
+google-cloud-key.json
+*.mp4
+tmp/
+*.log
+out.html
+node_dev.pid
+debug_*.js
+debug_*.ts
+test_*.js
+test_*.ts
+check_history*.ts
+simulate_ffmpeg.ts
+migrate_to_mother.ts
+.output

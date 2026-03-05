@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model UserGrowthData {
+  id             String   @id @default(cuid())
+  userEmail      String   @unique
+  name           String?
+  image          String?
+  manualChecks   Json     @default("{}")
+  nichePitch     String?  @db.Text
+  audienceAvatar String?  @db.Text
+  updatedAt      DateTime @updatedAt
+}
+
+model YouTubeChannel {
+  id           String   @id @default(cuid())
+  userEmail    String   // Mother ID (primary account)
+  googleEmail  String?  // The specific Google account used for THIS channel
+  channelId    String   @unique
+  title        String
+  thumbnail    String?
+  accessToken  String   @db.Text
+  refreshToken String?  @db.Text
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  videos       RemixedVideo[]
+
+  @@index([userEmail])
+}
+
+model RemixedVideo {
+  id              String          @id @default(cuid())
+  userEmail       String
+  title           String
+  originalUrl     String
+  processedPath   String
+  downloadUrl     String
+  status          String          @default("Ready") // Ready, Uploading, Published
+  youtubeId       String?
+  targetChannelId String?
+  channel         YouTubeChannel? @relation(fields: [targetChannelId], references: [id])
+  createdAt       DateTime        @default(now())
+
+  @@index([userEmail])
+  @@index([targetChannelId])
+}
